@@ -3,8 +3,8 @@ import os
 
 def get_files_info(working_directory: str, directory: str = ".") -> str:
 	try:
-		working_directory_absolute = os.path.abspath(working_directory)
-		target_directory = os.path.normpath(os.path.join(working_directory_absolute, directory))
+		working_directory_absolute: str = os.path.abspath(working_directory)
+		target_directory: str = os.path.normpath(os.path.join(working_directory_absolute, directory))
 
 		if os.path.commonpath([working_directory_absolute, target_directory]) != working_directory_absolute:
 			return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
