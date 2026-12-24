@@ -9,6 +9,10 @@ def main():
 	parser.add_argument("user_prompt", type=str, help="User prompt")
 	args = parser.parse_args()
 
+	messages = [
+		{"role": "user", "content": args.user_prompt}
+	]
+
 	load_dotenv()
 	api_key = os.environ.get("OPENROUTER_API_KEY")
 	if not api_key:
@@ -20,12 +24,7 @@ def main():
 	)
 	response = client.chat.completions.create(
 		model="openrouter/free",
-		messages=[
-			{
-				"role": "user",
-				"content": args.user_prompt,
-			}
-		],
+		messages=messages,
 	)
 
 	if not response.usage:
