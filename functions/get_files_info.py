@@ -5,11 +5,20 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
 	try:
 		working_directory_absolute = os.path.abspath(working_directory)
 		target_directory = os.path.normpath(os.path.join(working_directory_absolute, directory))
+
 		if os.path.commonpath([working_directory_absolute, target_directory]) != working_directory_absolute:
 			return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
 		if not os.path.isdir(target_directory):
 				return f'Error: "{directory}" is not a directory'
-		return f'Success: "{directory}" is within the working directory'
+		
+		files_info: list[str] = []
+		for filename in os.listdir(target_directory):
+			filepath: str = os.path.join(target_directory, filename)
+			is_dir: bool = os.path.isdir(filepath)
+			file_size: int = os.path.getsize(filepath)
+			files_info.append(f"- {filename}: file_size={file_size}, is_dir={is_dir}")
+		return "\n".join(files_info)
+	
 	except Exception as e:
 		return f"Error: {e}"
 		
