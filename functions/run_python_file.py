@@ -42,28 +42,24 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
 
 
 schema_run_python_file = {
-	"type": "function",
-	"function": {
-		"name": "run_python_file",
-		"description": "Lists the content of files in a specified directory relative to the working directory, providing the content of the file up to a 10,000 characters",
-		"parameters": {
-			"type": "object",
-			"properties": {
-				"directory": {
-					"type": "string",
-					"description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
-				},
-				"file_path": {
-					"type": "string",
-					"description": "File path to the file wanting to read/run",
-				},
-				"args": {
-					"type": "array",
-					"items": "string",
-					"description": "Arguments to be ran in the specific Python file",
-				}
-			},
-			"required": ["file_path"],
-		},
-	},
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Executes a specified Python file within the working directory and returns its output",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the Python file to run, relative to the working directory",
+                },
+                "args": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional list of arguments to pass to the Python script",
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
 }
