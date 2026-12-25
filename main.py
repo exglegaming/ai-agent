@@ -5,7 +5,7 @@ import json
 from dotenv import load_dotenv
 from openai import OpenAI
 from prompts import system_prompt
-from call_function import available_functions
+from call_function import available_functions, call_function
 
 
 def main():
@@ -38,6 +38,11 @@ def main():
 		raise RuntimeError("API response appears to be malformed")
 
 	message = response.choices[0].message
+	result_message: dict = call_function
+	if not result_message:
+		raise ValueError("The content value is empty")
+	
+
 	print("Response:")
 	print(message.content)
 
@@ -48,9 +53,10 @@ def main():
 		print(f"Calling function: {tool_call.function.name}({function_args})")
 
 	if args.verbose:
-		print(f"User prompt: {args.user_prompt}")
-		print(f"Prompt tokens: {response.usage.prompt_tokens}")
-		print(f"Response tokens: {response.usage.completion_tokens}")
+		print(f"-> {result_message['content']}")
+		# print(f"User prompt: {args.user_prompt}")
+		# print(f"Prompt tokens: {response.usage.prompt_tokens}")
+		# print(f"Response tokens: {response.usage.completion_tokens}")
 
 
 if __name__ == "__main__":
