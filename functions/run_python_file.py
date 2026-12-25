@@ -39,3 +39,31 @@ def run_python_file(working_directory: str, file_path: str, args: list[str] | No
 	
 	except Exception as e:
 		return f"Error: executing Python file: {e}"
+
+
+schema_run_python_file = {
+	"type": "function",
+	"function": {
+		"name": "run_python_file",
+		"description": "Lists the content of files in a specified directory relative to the working directory, providing the content of the file up to a 10,000 characters",
+		"parameters": {
+			"type": "object",
+			"properties": {
+				"directory": {
+					"type": "string",
+					"description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
+				},
+				"file_path": {
+					"type": "string",
+					"description": "File path to the file wanting to read/run",
+				},
+				"args": {
+					"type": "array",
+					"items": "string",
+					"description": "Arguments to be ran in the specific Python file",
+				}
+			},
+			"required": ["file_path"],
+		},
+	},
+}

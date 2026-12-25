@@ -19,3 +19,30 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
 	
 	except Exception as e:
 		return f"Error: writing to file: {e}"
+
+
+schema_write_file = {
+	"type": "function",
+	"function": {
+		"name": "write_file",
+		"description": "Lists the content of files in a specified directory relative to the working directory, providing the content of the file up to a 10,000 characters",
+		"parameters": {
+			"type": "object",
+			"properties": {
+				"directory": {
+					"type": "string",
+					"description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
+				},
+				"file_path": {
+					"type": "string",
+					"description": "File path to the file wanting to read/run",
+				},
+				"content": {
+					"type": "string",
+					"description": "The contents to write to the file",
+				}
+			},
+			"required": ["file_path", "content"],
+		},
+	},
+}
