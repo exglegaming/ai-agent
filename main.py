@@ -2,6 +2,7 @@ import os
 import argparse
 from dotenv import load_dotenv
 from openai import OpenAI
+from prompts import system_prompt
 
 
 def main():
@@ -11,7 +12,8 @@ def main():
 	args = parser.parse_args()
 
 	messages = [
-		{"role": "user", "content": args.user_prompt}
+		{"role": "user", "content": system_prompt},
+		{"role": "user", "content": args.user_prompt},
 	]
 
 	load_dotenv()
@@ -26,6 +28,7 @@ def main():
 	response = client.chat.completions.create(
 		model="openrouter/free",
 		messages=messages,
+		temperature=0,
 	)
 
 	if not response.usage:
