@@ -71,11 +71,14 @@ def generate_content(client: OpenAI, messages: list, verbose: bool) -> str | Non
 	for tool_call in message.tool_calls:
 		if tool_call.type != "function":
 			continue
+
 		result_message = call_function(tool_call, verbose)
 		if not result_message.get("content"):
 			raise RuntimeError(f"Empty function response for {tool_call.function.name}")
+		
 		if verbose:
 			print(f"-> {result_message['content']}")
+
 		messages.append(result_message)
 
 	return None
